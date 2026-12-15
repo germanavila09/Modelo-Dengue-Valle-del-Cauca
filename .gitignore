@@ -62,3 +62,13 @@ chatbot/test_debug*.py
 
 # Scratch local (inspeccion/edicion puntual de docx/xlsx, rutas locales)
 scratch/
+
+# Modelo de dengue: nunca subir datos ni modelos serializados
+bd/
+modelo/**/*.parquet
+modelo/**/*.xlsx
+modelo/**/*.pkl
+modelo/**/*.joblib
+modelo/**/*.ubj
+modelo/**/salidas/
+modelo/**/resultados/
