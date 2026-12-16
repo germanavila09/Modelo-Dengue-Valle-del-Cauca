@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determinantes · Dengue · GeoSalud Valle del Cauca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="geosalud.css?v=20261216">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="vigilancia.html"><b>GeoSalud</b><span>Observatorio de Salud Pública · Valle del Cauca</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="vigilancia.html">Situación</a>
+      <a href="prediccion.html">Predicción</a>
+      <a href="municipio.html">Municipios</a>
+      <a href="territorio.html">Territorio</a>
+      <a href="determinantes.html" aria-current="page">Determinantes</a>
+      <a href="https://riesgo-entomologico-valle.pages.dev" target="_blank" rel="noopener" title="Módulo de riesgo entomológico (abre en otra pestaña)">Entomología<span aria-hidden="true"> ↗</span><span class="sr"> (abre en otra pestaña)</span></a>
+      <a href="reportes.html">Reportes</a>
+    </nav>
+    <p class="corte" id="corte">Cargando datos…</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="intro" aria-labelledby="titulo">
+    <div><h1 id="titulo">Determinantes</h1><p class="lead">Población, clima y entomología: el contexto que explica dónde y cuándo se transmite el dengue.</p></div>
+  </section>
+  <div class="dos">
+    <section class="panel" aria-labelledby="t-pob">
+      <h2 id="t-pob">Población</h2>
+      <div class="controles"><label for="pob-lugar">Lugar</label><select id="pob-lugar"></select></div>
+      <p class="nota" id="nota-pob"></p>
+      <div class="grafico" id="piramide"></div>
+    </section>
+    <section class="panel" aria-labelledby="t-clima">
+      <h2 id="t-clima">Clima</h2>
+      <div class="controles"><label for="clima-lugar">Municipio</label><select id="clima-lugar"></select></div>
+      <p class="nota" id="nota-clima"></p>
+      <h3 style="margin:4px 0 0;font-size:14px">Lluvia mensual (mm)</h3><div class="grafico" id="lluvia"></div>
+      <h3 style="margin:4px 0 0;font-size:14px">Temperatura media máxima y mínima (°C)</h3><div class="grafico" id="temperatura"></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="t-tabla-pob">
+    <h2 id="t-tabla-pob">Población e incidencia por municipio</h2>
+    <div class="tabla-box"><table id="tabla-pob"></table></div>
+  </section>
+  <section class="panel" aria-labelledby="t-ento">
+    <h2 id="t-ento">Entomología</h2>
+    <p class="nota">Índice de pupas por persona, viviendas infestadas, manzanas y hexágonos de riesgo entomológico en el módulo publicado.</p>
+    <a class="enlace-sala" href="https://riesgo-entomologico-valle.pages.dev" rel="noopener">Abrir el riesgo entomológico →</a>
+  </section>
+  <p class="pie"><span id="pie"></span> <a href="Geodata Salud.html">Versión anterior del observatorio</a></p>
+</main>
+
+<noscript><p class="contenedor">Esta página necesita JavaScript para dibujar mapas y gráficos.</p></noscript>
+<script src="geodata-data.js?v=20261216"></script>
+<script src="vigilancia-data.js?v=20261216"></script>
+<script src="demografia-data.js?v=20261216"></script>
+<script src="pronostico-data.js?v=20261216" onerror="this.remove()"></script>
+<script src="geosalud-comun.js?v=20261216"></script>
+<script src="determinantes.js?v=20261216"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Situación actual · Dengue · GeoSalud Valle del Cauca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="geosalud.css?v=20261216">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="vigilancia.html"><b>GeoSalud</b><span>Observatorio de Salud Pública · Valle del Cauca</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="vigilancia.html" aria-current="page">Situación</a>
+      <a href="prediccion.html">Predicción</a>
+      <a href="municipio.html">Municipios</a>
+      <a href="territorio.html">Territorio</a>
+      <a href="determinantes.html">Determinantes</a>
+      <a href="https://riesgo-entomologico-valle.pages.dev" target="_blank" rel="noopener" title="Módulo de riesgo entomológico (abre en otra pestaña)">Entomología<span aria-hidden="true"> ↗</span><span class="sr"> (abre en otra pestaña)</span></a>
+      <a href="reportes.html">Reportes</a>
+    </nav>
+    <p class="corte" id="corte">Cargando datos…</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="intro" aria-labelledby="titulo">
+    <div>
+      <h1 id="titulo">Clasificación municipal de dengue</h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="controles">
+      <label for="se">Semana epidemiológica</label>
+      <button class="boton" id="se-ant" type="button" aria-label="Semana anterior">‹</button>
+      <select id="se"></select>
+      <button class="boton" id="se-sig" type="button" aria-label="Semana siguiente">›</button>
+      <button class="boton primario" id="csv" type="button">Descargar clasificación</button>
+      <button class="boton" id="imprimir" type="button">Imprimir</button>
+    </div>
+  </section>
+
+  <section class="cifras" aria-label="Cifras clave" id="cifras"></section>
+
+  <div class="fila">
+    <section class="panel" aria-labelledby="t-mapa">
+      <h2 id="t-mapa">Mapa de riesgo</h2>
+      <div class="mapa-wrap">
+        <div class="mapa" id="mapa"><div class="tip" id="tip" aria-hidden="true"></div></div>
+        <div class="leyenda" id="leyenda" role="group" aria-label="Filtrar por nivel"></div>
+      </div>
+      <p class="nota">Toque un municipio para ver su canal endémico. Toque un nivel para filtrar la tabla y los canales.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="t-detalle">
+      <h2 id="t-detalle">Canal endémico</h2>
+      <div class="detalle" id="detalle"></div>
+      <div class="zonas" aria-hidden="true">
+        <span><i class="muestra" style="background:var(--z-exito)"></i>Éxito</span>
+        <span><i class="muestra" style="background:var(--z-seguridad)"></i>Seguridad</span>
+        <span><i class="muestra" style="background:var(--z-alarma)"></i>Alarma</span>
+        <span><i class="muestra" style="background:var(--z-epidemica)"></i>Epidémica (sobre el límite)</span>
+        <span><svg width="18" height="6" aria-hidden="true"><line x1="0" y1="3" x2="18" y2="3" stroke="var(--z-limite)" stroke-dasharray="4 3"/></svg>Límite superior</span>
+        <span><i class="muestra" style="background:var(--serie)"></i>Casos del año</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="t-tabla">
+    <h2 id="t-tabla">Clasificación por municipio</h2>
+    <p class="nota" id="nota-tabla"></p>
+    <div class="tabla-box"><table id="tabla"></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-canales">
+    <h2 id="t-canales">Canales endémicos · municipios en brote y alerta</h2>
+    <div class="multiplos" id="multiplos"></div>
+  </section>
+
+  <details id="metodologia">
+    <summary>Metodología</summary>
+    <dl id="met"></dl>
+  </details>
+
+  <p class="pie"><span id="pie"></span> <a href="Geodata Salud.html">Versión anterior del observatorio</a></p>
+</main>
+
+<noscript><p class="contenedor">Esta página necesita JavaScript para dibujar el mapa y los canales.</p></noscript>
+<script src="geodata-data.js?v=20261216"></script>
+<script src="vigilancia-data.js?v=20261216"></script>
+<script src="pronostico-data.js?v=20261216" onerror="this.remove()"></script>
+<script src="geosalud-comun.js?v=20261216"></script>
+<script src="vigilancia.js?v=20261216"></script>
+</body>
+</html>

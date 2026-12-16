@@ -62,3 +62,14 @@ chatbot/test_debug*.py
 
 # Scratch local (inspeccion/edicion puntual de docx/xlsx, rutas locales)
 scratch/
+
+# Datos del piloto Vijes (salidas de GEE)
+datos/vijes/*.geojson
+datos/vijes/*.shp
+datos/vijes/*.shx
+datos/vijes/*.dbf
+datos/vijes/*.prj
+datos/vijes/*.cpg
+
+# Modelos de entrenamiento: repositorio propio (modelos-dengue-IA-valle)
+modelo/

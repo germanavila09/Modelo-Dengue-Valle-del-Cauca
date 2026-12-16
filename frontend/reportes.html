@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportes · Dengue · GeoSalud Valle del Cauca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="geosalud.css?v=20261216">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="vigilancia.html"><b>GeoSalud</b><span>Observatorio de Salud Pública · Valle del Cauca</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="vigilancia.html">Situación</a>
+      <a href="prediccion.html">Predicción</a>
+      <a href="municipio.html">Municipios</a>
+      <a href="territorio.html">Territorio</a>
+      <a href="determinantes.html">Determinantes</a>
+      <a href="https://riesgo-entomologico-valle.pages.dev" target="_blank" rel="noopener" title="Módulo de riesgo entomológico (abre en otra pestaña)">Entomología<span aria-hidden="true"> ↗</span><span class="sr"> (abre en otra pestaña)</span></a>
+      <a href="reportes.html" aria-current="page">Reportes</a>
+    </nav>
+    <p class="corte" id="corte">Cargando datos…</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="intro" aria-labelledby="titulo">
+    <div><h1 id="titulo">Reportes</h1><p class="lead">Informes listos para imprimir o guardar en PDF y descargas de los datos agregados del observatorio, sin datos personales.</p></div>
+  </section>
+  <div class="dos">
+    <section class="panel" aria-labelledby="t-is">
+      <h2 id="t-is">Informe semanal de clasificación</h2>
+      <p class="nota">Reemplaza el Excel de clasificación municipal: mapa de riesgo, tabla, canales y metodología.</p>
+      <div class="controles"><label for="rep-se">Semana</label><select id="rep-se"></select><a class="boton primario" id="ir-semanal" href="vigilancia.html" style="text-decoration:none">Abrir informe</a></div>
+    </section>
+    <section class="panel" aria-labelledby="t-im">
+      <h2 id="t-im">Informe municipal</h2>
+      <p class="nota">La sala situacional de un municipio, lista para imprimir.</p>
+      <div class="controles"><label for="rep-mun">Municipio</label><select id="rep-mun"></select><a class="boton primario" id="ir-municipal" href="municipio.html" style="text-decoration:none">Abrir informe</a></div>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="t-desc">
+    <h2 id="t-desc">Descargas (CSV)</h2>
+    <p class="nota">Archivos separados por punto y coma, con coma decimal, que abren directamente en Excel.</p>
+    <div id="descargas" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+  <details><summary>Fuentes y definiciones</summary><dl id="met"></dl></details>
+  <p class="pie"><span id="pie"></span> <a href="Geodata Salud.html">Versión anterior del observatorio</a></p>
+</main>
+
+<noscript><p class="contenedor">Esta página necesita JavaScript para dibujar mapas y gráficos.</p></noscript>
+<script src="geodata-data.js?v=20261216"></script>
+<script src="vigilancia-data.js?v=20261216"></script>
+<script src="pronostico-data.js?v=20261216" onerror="this.remove()"></script>
+<script src="geosalud-comun.js?v=20261216"></script>
+<script src="reportes.js?v=20261216"></script>
+</body>
+</html>

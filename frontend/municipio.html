@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala situacional municipal · Dengue · GeoSalud Valle del Cauca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="geosalud.css?v=20261216">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="vigilancia.html"><b>GeoSalud</b><span>Observatorio de Salud Pública · Valle del Cauca</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="vigilancia.html">Situación</a>
+      <a href="prediccion.html">Predicción</a>
+      <a href="municipio.html" aria-current="page">Municipios</a>
+      <a href="territorio.html">Territorio</a>
+      <a href="determinantes.html">Determinantes</a>
+      <a href="https://riesgo-entomologico-valle.pages.dev" target="_blank" rel="noopener" title="Módulo de riesgo entomológico (abre en otra pestaña)">Entomología<span aria-hidden="true"> ↗</span><span class="sr"> (abre en otra pestaña)</span></a>
+      <a href="reportes.html">Reportes</a>
+    </nav>
+    <p class="corte" id="corte">Cargando datos…</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="intro" aria-labelledby="titulo">
+    <div>
+      <div class="titulo-mun"><h1 id="titulo">Sala situacional municipal</h1><span class="insignia" id="insignia"></span></div>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="controles">
+      <label for="mun">Municipio</label>
+      <select id="mun"></select>
+      <label for="se">Semana</label>
+      <button class="boton" id="se-ant" type="button" aria-label="Semana anterior">‹</button>
+      <select id="se"></select>
+      <button class="boton" id="se-sig" type="button" aria-label="Semana siguiente">›</button>
+      <button class="boton" id="imprimir" type="button">Imprimir informe</button>
+    </div>
+  </section>
+
+  <section class="cifras" aria-label="Cifras clave del municipio" id="cifras"></section>
+
+  <div class="dos">
+    <section class="panel" aria-labelledby="t-canal">
+      <h2 id="t-canal">Canal endémico</h2>
+      <p class="nota" id="nota-canal"></p>
+      <div class="grafico" id="canal"></div>
+      <div class="zonas" aria-hidden="true">
+        <span><i class="muestra" style="background:var(--z-exito)"></i>Éxito</span>
+        <span><i class="muestra" style="background:var(--z-seguridad)"></i>Seguridad</span>
+        <span><i class="muestra" style="background:var(--z-alarma)"></i>Alarma</span>
+        <span><i class="muestra" style="background:var(--z-epidemica)"></i>Epidémica</span>
+        <span><svg width="18" height="6" aria-hidden="true"><line x1="0" y1="3" x2="18" y2="3" stroke="var(--z-limite)" stroke-dasharray="4 3"/></svg>Límite superior</span>
+        <span><i class="muestra" style="background:var(--serie)"></i>Casos del año</span>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="t-historia">
+      <h2 id="t-historia">Clasificación semana a semana</h2>
+      <p class="nota" id="nota-historia"></p>
+      <div class="historia" id="historia" role="list"></div>
+      <div class="resumen-niveles" id="resumen-historia"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="t-pron" id="panel-pron">
+    <h2 id="t-pron">Pronóstico de las próximas semanas</h2>
+    <div class="grafico" id="pronostico"></div>
+  </section>
+
+  <div class="dos">
+    <section class="panel" aria-labelledby="t-anual">
+      <h2 id="t-anual">Incidencia anual frente al Valle</h2>
+      <p class="nota">Casos de dengue y dengue grave por 100.000 habitantes. Barras: el municipio; marcas: el Valle del Cauca.</p>
+      <div class="grafico" id="anual"></div>
+    </section>
+    <section class="panel" aria-labelledby="t-vecinos">
+      <h2 id="t-vecinos">Municipios vecinos</h2>
+      <div class="mapa-wrap">
+        <div class="mini-mapa" id="mini-mapa" style="flex:1 1 220px;min-width:0"></div>
+        <ul class="vecinos" id="vecinos" style="flex:1 1 200px"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="dos">
+    <section class="panel" aria-labelledby="t-poblacion">
+      <h2 id="t-poblacion">Población</h2>
+      <p class="nota" id="nota-poblacion"></p>
+      <div class="grafico" id="piramide"></div>
+    </section>
+    <section class="panel" aria-labelledby="t-contexto">
+      <h2 id="t-contexto">Contexto territorial</h2>
+      <div id="contexto" style="display:flex;flex-direction:column;gap:14px"></div>
+    </section>
+  </div>
+
+  <p class="pie"><span id="pie"></span> <a href="Geodata Salud.html">Versión anterior del observatorio</a></p>
+</main>
+
+<noscript><p class="contenedor">Esta página necesita JavaScript para dibujar los gráficos.</p></noscript>
+<script src="geodata-data.js?v=20261216"></script>
+<script src="vigilancia-data.js?v=20261216"></script>
+<script src="demografia-data.js?v=20261216"></script>
+<script src="aede_data.js?v=20261216"></script>
+<script src="pronostico-data.js?v=20261216" onerror="this.remove()"></script>
+<script src="geosalud-comun.js?v=20261216"></script>
+<script src="municipio.js?v=20261216"></script>
+</body>
+</html>
